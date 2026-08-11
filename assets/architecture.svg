@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420"
+  viewBox="0 0 1200 420" role="img"
+  aria-labelledby="title description">
+  <title id="title">Headscale VPS to on-premises reference architecture</title>
+  <desc id="description">
+    Public traffic enters Traefik on a VPS, crosses a Headscale-managed
+    Tailscale network, and reaches Traefik and a selected on-premises service.
+  </desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+      markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0066cc" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="418" rx="8"
+    fill="#fdfcf7" stroke="#e9e6e0" stroke-width="2" />
+
+  <text x="48" y="54" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="25"
+    font-weight="700">Reference architecture</text>
+
+  <rect x="460" y="78" width="280" height="52" rx="6"
+    fill="#ffffff" stroke="#c8dceb" />
+  <text x="482" y="101" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="15"
+    font-weight="700">Headscale</text>
+  <text x="482" y="119" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">control plane</text>
+  <text x="716" y="109" text-anchor="end" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">coordination only</text>
+
+  <path d="M 510 130 C 485 151, 420 148, 380 174" fill="none"
+    stroke="#0066cc" stroke-opacity="0.55" stroke-width="1.5"
+    stroke-dasharray="4 6" />
+  <path d="M 690 130 C 715 151, 780 148, 820 174" fill="none"
+    stroke="#0066cc" stroke-opacity="0.55" stroke-width="1.5"
+    stroke-dasharray="4 6" />
+
+  <rect x="40" y="220" width="140" height="80" rx="6"
+    fill="#ffffff" stroke="#e9e6e0" />
+  <text x="110" y="254" text-anchor="middle" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="15"
+    font-weight="700">Public client</text>
+  <text x="110" y="278" text-anchor="middle" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">HTTPS</text>
+
+  <rect x="220" y="174" width="310" height="172" rx="8"
+    fill="#ffffff" stroke="#c8dceb" />
+  <text x="244" y="206" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">Public VPS</text>
+  <line x1="244" y1="220" x2="506" y2="220" stroke="#e9e6e0" />
+  <text x="266" y="259" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">Traefik</text>
+  <text x="266" y="280" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">TLS and routing</text>
+  <text x="414" y="259" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">Tailscale</text>
+  <text x="414" y="280" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">gateway</text>
+  <path d="M 348 260 L 394 260" stroke="#0066cc" stroke-width="1.5"
+    marker-end="url(#arrow)" />
+  <text x="244" y="322" fill="#4a5568"
+    font-family="Arial, sans-serif" font-size="11">Inbound TCP 80 and 443</text>
+
+  <rect x="670" y="174" width="310" height="172" rx="8"
+    fill="#ffffff" stroke="#c8dceb" />
+  <text x="694" y="206" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">On-premises host</text>
+  <line x1="694" y1="220" x2="956" y2="220" stroke="#e9e6e0" />
+  <text x="716" y="259" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">Tailscale</text>
+  <text x="716" y="280" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">gateway</text>
+  <text x="864" y="259" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="14"
+    font-weight="700">Traefik</text>
+  <text x="864" y="280" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">service routing</text>
+  <path d="M 798 260 L 844 260" stroke="#0066cc" stroke-width="1.5"
+    marker-end="url(#arrow)" />
+  <text x="694" y="322" fill="#4a5568"
+    font-family="Arial, sans-serif" font-size="11">No inbound site port</text>
+
+  <rect x="1020" y="220" width="140" height="80" rx="6"
+    fill="#ffffff" stroke="#e9e6e0" />
+  <text x="1090" y="254" text-anchor="middle" fill="#1a1f2e"
+    font-family="Raleway, Arial, sans-serif" font-size="15"
+    font-weight="700">Service</text>
+  <text x="1090" y="278" text-anchor="middle" fill="#6b7280"
+    font-family="Arial, sans-serif" font-size="11">explicitly enabled</text>
+
+  <path d="M 180 260 L 217 260" stroke="#0066cc" stroke-width="1.5"
+    marker-end="url(#arrow)" />
+  <path d="M 530 260 L 667 260" stroke="#0066cc" stroke-width="1.5"
+    marker-end="url(#arrow)" />
+  <path d="M 980 260 L 1017 260" stroke="#0066cc" stroke-width="1.5"
+    marker-end="url(#arrow)" />
+  <text x="600" y="246" text-anchor="middle" fill="#4a5568"
+    font-family="Arial, sans-serif" font-size="11">encrypted tailnet</text>
+</svg>

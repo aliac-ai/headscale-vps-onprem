@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+repository_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "${repository_root}"
+
+required_files=(
+    pyproject.toml
+    scripts/check-release.sh
+    scripts/release-notes.sh
+    .github/workflows/release.yml
+)
+
+for required_file in "${required_files[@]}"; do
+    [[ -f "${required_file}" ]] || {
+        printf 'Required release file is missing: %s\n' "${required_file}" >&2
+        exit 1
+    }
+done
+
+[[ -x scripts/check-release.sh ]]
+[[ -x scripts/release-notes.sh ]]
+
+scripts/check-release.sh v0.1.0
+if scripts/check-release.sh v0.1.1 >/dev/null 2>&1; then
+    printf '%s\n' 'A tag that differs from project metadata must fail.' >&2
+    exit 1
+fi
+
+release_notes=$(scripts/release-notes.sh 0.1.0)
+rg --quiet '^### Added$' <<<"${release_notes}"
+rg --quiet 'Docker-backed local validation' <<<"${release_notes}"
+
+rg --quiet 'scripts/validate\.sh' .github/workflows/release.yml
+rg --quiet 'scripts/check-release\.sh' .github/workflows/release.yml
+rg --quiet 'scripts/release-notes\.sh' .github/workflows/release.yml
+rg --quiet 'git cat-file -t' .github/workflows/release.yml
+rg --quiet 'gh release create' .github/workflows/release.yml
+
+if rg --quiet 'authorized Aliac release procedure' AGENTS.md docs/releases.md; then
+    printf '%s\n' 'Public releases must not depend on an internal procedure.' >&2
+    exit 1
+fi

@@ -1,0 +1,17 @@
+services:
+  demo:
+    image: traefik/whoami:v1.11.0@sha256:200689790a0a0ea48ca45992e0450bc26ccab5307375b41c84dfc4f2475937ab
+    restart: unless-stopped
+    networks:
+      - service_proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${SERVICE_PROXY_NETWORK:-headscale_service_proxy}
+      traefik.http.routers.demo.entrypoints: http
+      traefik.http.routers.demo.rule: Host(`${DEMO_HOSTNAME:-demo.example.com}`)
+      traefik.http.services.demo.loadbalancer.server.port: "80"
+
+networks:
+  service_proxy:
+    external: true
+    name: ${SERVICE_PROXY_NETWORK:-headscale_service_proxy}

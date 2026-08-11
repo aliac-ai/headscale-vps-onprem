@@ -1,0 +1,78 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:v1.98.9@sha256:f15d5d3f4a68773a853180b72496f70ba614b64de0878c43fe3da39fe0afba47
+    hostname: ${VPS_HOSTNAME:-vps-gateway}
+    restart: unless-stopped
+    environment:
+      TS_ACCEPT_DNS: "true"
+      TS_AUTH_ONCE: "true"
+      TS_AUTHKEY: file:/run/secrets/ts_authkey
+      TS_EXTRA_ARGS: --login-server=${HEADSCALE_URL:?Set HEADSCALE_URL}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "false"
+    secrets:
+      - ts_authkey
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    ports:
+      - 80:80
+      - 443:443
+    networks:
+      - public_proxy
+
+  traefik:
+    image: traefik:v3.7.1@sha256:6b9cbca6fac42ab0075f5437d8dc1685cfd188626d8d515839ea94f8b6271c42
+    restart: unless-stopped
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    command:
+      - --api.dashboard=false
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --providers.docker.endpoint=unix:///var/run/docker.sock
+      - --providers.docker.exposedbydefault=false
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?Set ACME_EMAIL}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.letsencrypt.acme.caserver=${ACME_CA_SERVER:-https://acme-v02.api.letsencrypt.org/directory}
+      - --log.level=INFO
+      - --log.format=json
+      - --accesslog=true
+      - --accesslog.format=json
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - traefik_letsencrypt:/letsencrypt
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.public-demo.rule: Host(`${DEMO_HOSTNAME:?Set DEMO_HOSTNAME}`)
+      traefik.http.routers.public-demo.entrypoints: websecure
+      traefik.http.routers.public-demo.service: public-demo
+      traefik.http.routers.public-demo.tls: "true"
+      traefik.http.routers.public-demo.tls.certresolver: letsencrypt
+      traefik.http.services.public-demo.loadbalancer.server.url: http://onprem-gateway:80
+      traefik.http.services.public-demo.loadbalancer.passhostheader: "true"
+
+volumes:
+  tailscale_state:
+  traefik_letsencrypt:
+
+secrets:
+  ts_authkey:
+    file: ${TS_AUTHKEY_FILE:-./secrets/auth-key.example}
+
+networks:
+  public_proxy:
+    external: true
+    name: ${VPS_PROXY_NETWORK:-headscale_public_proxy}

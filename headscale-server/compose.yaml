@@ -1,0 +1,33 @@
+services:
+  headscale:
+    image: headscale/headscale:0.29.1@sha256:8453e47ea6bf69cd2c550d230ad23f4cf9d0e7daa31c652da3cbb88dca059c62
+    command: serve
+    restart: unless-stopped
+    environment:
+      HEADSCALE_SERVER_URL: ${HEADSCALE_SERVER_URL:?Set HEADSCALE_SERVER_URL}
+      HEADSCALE_DNS_BASE_DOMAIN: ${HEADSCALE_DNS_BASE_DOMAIN:?Set HEADSCALE_DNS_BASE_DOMAIN}
+    volumes:
+      - ./config:/etc/headscale:ro
+      - headscale_data:/var/lib/headscale
+      - headscale_run:/var/run/headscale
+    networks:
+      - public_proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${VPS_PROXY_NETWORK:-headscale_public_proxy}
+      traefik.http.routers.public-headscale.rule: Host(`${HEADSCALE_HOSTNAME:?Set HEADSCALE_HOSTNAME}`)
+      traefik.http.routers.public-headscale.entrypoints: websecure
+      traefik.http.routers.public-headscale.service: public-headscale
+      traefik.http.routers.public-headscale.tls: "true"
+      traefik.http.routers.public-headscale.tls.certresolver: letsencrypt
+      traefik.http.services.public-headscale.loadbalancer.server.port: "8080"
+      traefik.http.services.public-headscale.loadbalancer.passhostheader: "true"
+
+volumes:
+  headscale_data:
+  headscale_run:
+
+networks:
+  public_proxy:
+    external: true
+    name: ${VPS_PROXY_NETWORK:-headscale_public_proxy}

@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      - name: Install validation tools
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          LYCHEE_VERSION: 0.24.2
+          MARKDOWNLINT_VERSION: 0.48.0
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+          sudo npm install --global "markdownlint-cli@${MARKDOWNLINT_VERSION}"
+
+          actionlint_archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          actionlint_url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}"
+          curl --fail --location --silent --show-error \
+            --output "${actionlint_archive}" \
+            "${actionlint_url}/${actionlint_archive}"
+          curl --fail --location --silent --show-error \
+            --output actionlint_checksums.txt \
+            "${actionlint_url}/actionlint_${ACTIONLINT_VERSION}_checksums.txt"
+          rg " ${actionlint_archive}$" actionlint_checksums.txt | \
+            sha256sum --check
+          tar --extract --gzip --file "${actionlint_archive}" actionlint
+          sudo install --mode 0755 actionlint /usr/local/bin/actionlint
+
+          archive="lychee-x86_64-unknown-linux-gnu.tar.gz"
+          release="lychee-v${LYCHEE_VERSION}"
+          base_url="https://github.com/lycheeverse/lychee/releases/download/${release}"
+          curl --fail --location --silent --show-error \
+            --output "${archive}" "${base_url}/${archive}"
+          curl --fail --location --silent --show-error \
+            --output "${archive}.sha256" "${base_url}/${archive}.sha256"
+          sha256sum --check "${archive}.sha256"
+          tar --extract --gzip --file "${archive}" \
+            --strip-components 1 "lychee-x86_64-unknown-linux-gnu/lychee"
+          sudo install --mode 0755 lychee /usr/local/bin/lychee
+
+      - name: Run the repository validation gate
+        run: scripts/validate.sh

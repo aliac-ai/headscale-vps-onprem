@@ -1,0 +1,33 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+**/secrets/*
+!**/secrets/
+!**/secrets/*.example
+
+# Runtime state and backups
+data/
+keys/
+*.sqlite
+*.sqlite-*
+*.log
+*.bak
+*.backup
+backups/
+
+# Compose and tool output
+compose.override.yml
+docker-compose.override.yml
+.cache/
+reports/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

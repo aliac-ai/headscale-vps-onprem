@@ -1,0 +1,9 @@
+services:
+  tailscale:
+    networks:
+      smoke_control:
+
+networks:
+  smoke_control:
+    external: true
+    name: ${SMOKE_CONTROL_NETWORK:?Set SMOKE_CONTROL_NETWORK}

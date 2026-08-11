@@ -1,0 +1,13 @@
+headscale-vps-onprem
+Copyright 2026 Aliac
+
+This reference implementation was originally developed and is maintained by
+Aliac.
+
+Aliac names and logos identify the original author and maintainer. Aliac
+trademark rights are reserved.
+Use or redistribution of this project does not imply endorsement by Aliac.
+
+The repository references third-party container images. Those components remain
+under the licenses published by their respective owners and are not relicensed
+as part of this work.

@@ -1,0 +1,14 @@
+{
+  "tagOwners": {
+    "tag:vps-gateway": ["admin@"],
+    "tag:onprem-gateway": ["admin@"],
+  },
+
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["tag:vps-gateway"],
+      "dst": ["tag:onprem-gateway:80"],
+    },
+  ],
+}
