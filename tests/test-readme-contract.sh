@@ -27,6 +27,12 @@ rg --quiet '<div align="center">' README.md
 rg --quiet 'assets/aliac/aliac-logo-dark\.svg' README.md
 rg --quiet 'assets/aliac/aliac-logo-light\.svg' README.md
 rg --quiet 'img\.shields\.io/badge/license-Apache--2\.0' README.md
+rg --quiet 'img\.shields\.io/github/v/release/aliac-ai/headscale-vps-onprem' \
+    README.md
+if rg --quiet 'v0\.1\.0_planned' README.md; then
+    printf '%s\n' 'The README must not describe a published release as planned.' >&2
+    exit 1
+fi
 rg --quiet --fixed-strings \
     'href="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml"' \
     README.md

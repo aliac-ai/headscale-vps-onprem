@@ -31,8 +31,11 @@ fi
 release_notes=$(scripts/release-notes.sh 0.1.0)
 rg --quiet '^### Added$' <<<"${release_notes}"
 rg --quiet 'Docker-backed local validation' <<<"${release_notes}"
+rg --quiet '^## \[0\.1\.0\] - 2026-08-11$' docs/changelog.md
 
 rg --quiet 'scripts/validate\.sh' .github/workflows/release.yml
+rg --quiet --fixed-strings 'sudo apt-get install --yes ripgrep shellcheck' \
+    .github/workflows/release.yml
 rg --quiet 'scripts/check-release\.sh' .github/workflows/release.yml
 rg --quiet 'scripts/release-notes\.sh' .github/workflows/release.yml
 rg --quiet 'git cat-file -t' .github/workflows/release.yml

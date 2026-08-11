@@ -21,9 +21,9 @@
       <img src="https://img.shields.io/badge/license-Apache--2.0-0066cc.svg"
         alt="License: Apache-2.0">
     </a>
-    <a href="docs/releases.md">
-      <img src="https://img.shields.io/badge/release-v0.1.0_planned-00c2c7.svg"
-        alt="Release: v0.1.0 planned">
+    <a href="https://github.com/aliac-ai/headscale-vps-onprem/releases">
+      <img src="https://img.shields.io/github/v/release/aliac-ai/headscale-vps-onprem?sort=semver&amp;display_name=tag&amp;label=release"
+        alt="Latest release">
     </a>
     <a href="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml">
       <img src="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml/badge.svg?branch=develop"
@@ -174,10 +174,10 @@ Review the [security model](docs/security.md) and
 
 ## Status and releases
 
-`v0.1.0` is the planned first public preview. Local validation and the
-disposable live deployment rehearsal pass. Public release still requires a
-clean-host DNS and ACME rehearsal plus external credential rotation. The first
-public Git history scan passes.
+`v0.1.0` is the first public preview. Local validation, CI, the public Git
+history scan, and the disposable live deployment rehearsal pass. This preview
+does not claim a clean-host public DNS and ACME rehearsal. Operators migrating
+an earlier private copy must rotate any credentials previously used with it.
 
 See [release compatibility and procedure](docs/releases.md) and the
 [changelog](docs/changelog.md).

@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file. The format is
 based on Keep a Changelog, and the project follows Semantic Versioning.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-08-11
 
 ### Added
 
@@ -19,3 +19,11 @@ based on Keep a Changelog, and the project follows Semantic Versioning.
 - Disposable deployment, ACL, backup, restore, and cleanup smoke rehearsal.
 - Operator, security, contributor, compatibility, and release documentation.
 - Apache-2.0 licensing and Aliac project attribution.
+
+### Known limitations
+
+- The disposable rehearsal uses example hostnames and does not validate public
+  DNS or ACME certificate issuance on a clean host.
+- Operators migrating an earlier private copy must rotate credentials issued
+  outside this repository. Public tree and Git history scans found no
+  credentials in this repository.
