@@ -16,6 +16,8 @@ cd "${repository_root}"
 }
 
 rg --quiet 'scripts/validate\.sh' .github/workflows/validate.yml
+rg --quiet --fixed-strings 'sudo apt-get install --yes ripgrep shellcheck' \
+    .github/workflows/validate.yml
 rg --quiet 'test-deployment-contract\.sh' scripts/validate.sh
 rg --quiet 'test-readme-contract\.sh' scripts/validate.sh
 rg --quiet 'test-neutral-naming\.sh' scripts/validate.sh
