@@ -27,7 +27,11 @@ rg --quiet '<div align="center">' README.md
 rg --quiet 'assets/aliac/aliac-logo-dark\.svg' README.md
 rg --quiet 'assets/aliac/aliac-logo-light\.svg' README.md
 rg --quiet 'img\.shields\.io/badge/license-Apache--2\.0' README.md
-rg --quiet 'href="\.github/workflows/validate\.yml"' README.md
+rg --quiet --fixed-strings \
+    'href="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml"' \
+    README.md
+rg --quiet --fixed-strings \
+    'validate.yml/badge.svg?branch=develop' README.md
 rg --quiet 'git clone https://github\.com/aliac-ai/headscale-vps-onprem\.git' \
     README.md
 rg --quiet 'assets/architecture\.svg' README.md

@@ -25,9 +25,9 @@
       <img src="https://img.shields.io/badge/release-v0.1.0_planned-00c2c7.svg"
         alt="Release: v0.1.0 planned">
     </a>
-    <a href=".github/workflows/validate.yml">
-      <img src="https://img.shields.io/badge/validation-local_%2B_CI-00d4aa.svg"
-        alt="Validation: local and CI">
+    <a href="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml">
+      <img src="https://github.com/aliac-ai/headscale-vps-onprem/actions/workflows/validate.yml/badge.svg?branch=develop"
+        alt="Validation workflow">
     </a>
   </p>
 
@@ -176,8 +176,8 @@ Review the [security model](docs/security.md) and
 
 `v0.1.0` is the planned first public preview. Local validation and the
 disposable live deployment rehearsal pass. Public release still requires a
-clean-host DNS and ACME rehearsal, external credential rotation, and a scan of
-the first public Git history.
+clean-host DNS and ACME rehearsal plus external credential rotation. The first
+public Git history scan passes.
 
 See [release compatibility and procedure](docs/releases.md) and the
 [changelog](docs/changelog.md).
