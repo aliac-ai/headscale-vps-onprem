@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release headscale-vps-onprem"
+  short_description: "Safely cut and verify repository releases"
+  default_prompt: "Use $release-headscale-vps-onprem to prepare and publish a verified release."
