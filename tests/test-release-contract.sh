@@ -22,8 +22,12 @@ done
 [[ -x scripts/check-release.sh ]]
 [[ -x scripts/release-notes.sh ]]
 
-scripts/check-release.sh v0.1.0
-if scripts/check-release.sh v0.1.1 >/dev/null 2>&1; then
+project_version=$(sed -n 's/^version = "\([0-9]*\.[0-9]*\.[0-9]*\)"$/\1/p' \
+    pyproject.toml)
+
+# Release validation must follow project metadata across version changes.
+scripts/check-release.sh "v${project_version}"
+if scripts/check-release.sh v999.999.999 >/dev/null 2>&1; then
     printf '%s\n' 'A tag that differs from project metadata must fail.' >&2
     exit 1
 fi
