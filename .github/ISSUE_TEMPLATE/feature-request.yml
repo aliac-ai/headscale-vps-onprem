@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a change to the supported reference implementation.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the request tied to a concrete operator or maintainer problem.
+        Do not include private infrastructure details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What cannot be done safely or clearly with the project now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Describe the smallest change that would solve the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: List workarounds or simpler options you have tried.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Deployment and compatibility impact
+      description: Note changes to configuration, upgrades, or trust boundaries.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for this request.
+          required: true
+        - label: This request contains no sensitive infrastructure details.
+          required: true

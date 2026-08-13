@@ -114,6 +114,7 @@ fi
 run_check 'deployment contract' tests/test-deployment-contract.sh
 run_check 'validation contract' tests/test-validation-contract.sh
 run_check 'release contract' tests/test-release-contract.sh
+run_check 'community standards contract' tests/test-community-standards.sh
 run_check 'smoke test contract' tests/test-smoke-test-contract.sh
 
 for compose_project in \
@@ -153,8 +154,8 @@ run_check 'Headscale policy' "${headscale_container[@]}" \
 run_check 'Traefik configuration' validate_traefik_configuration
 
 if [[ ${history_scan_ran} == true ]]; then
-    printf '%s\n' 'Validation completed: 22 checks passed, 0 skipped.'
+    printf '%s\n' 'Validation completed: 23 checks passed, 0 skipped.'
 else
     printf '%s\n' \
-        'Validation completed: 21 checks passed, 1 skipped (no Git history).'
+        'Validation completed: 22 checks passed, 1 skipped (no Git history).'
 fi
