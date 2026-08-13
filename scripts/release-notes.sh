@@ -17,8 +17,8 @@ if [[ ! ${version} =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 
 notes=$(awk -v version="${version}" '
-    $0 ~ "^## \\[" version "\\] - " { found = 1; next }
-    found && /^## \[/ { exit }
+    $0 ~ "^## \\[?" version "\\]? - " { found = 1; next }
+    found && /^## / { exit }
     found { print }
 ' docs/changelog.md)
 

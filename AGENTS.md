@@ -49,3 +49,15 @@ scripts/smoke-test.sh
 Report exact passes, failures, skips, and environments not executed. A release
 also requires clean-host public DNS and ACME testing, credential rotation, and
 an independent public-history scan.
+
+## Releases
+
+- For every release request, read and follow
+  `.agents/skills/release-headscale-vps-onprem/SKILL.md`.
+- This repository skill overrides a generic release skill when their procedures
+  differ.
+- Do not create or push a release tag until the repository preflight passes on
+  the exact clean candidate commit.
+- Never use a missing `tox.ini` to skip `scripts/validate.sh`.
+- If a tagged workflow fails, inspect the failure and obtain explicit approval
+  before deleting or replacing the remote tag.
