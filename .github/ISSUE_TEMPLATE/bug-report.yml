@@ -1,0 +1,74 @@
+name: Bug report
+description: Report a reproducible problem with this reference implementation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, certificates, public addresses, private
+        image names, or deployment state. Use
+        [private vulnerability reporting](https://github.com/aliac-ai/headscale-vps-onprem/security/advisories/new)
+        for a suspected security vulnerability.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Headscale server
+        - VPS proxy
+        - On-premises proxy
+        - On-premises services
+        - Validation or CI
+        - Documentation
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Provide a release tag or commit SHA.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: List the host OS, Docker version, and Compose version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest sequence that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-result
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual-result
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Remove all sensitive and deployment-specific values.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for this problem.
+          required: true
+        - label: I removed sensitive and deployment-specific values.
+          required: true

@@ -1,7 +1,16 @@
+<!-- markdownlint-disable MD024 -->
+
 # Changelog
 
 All notable changes to this project are documented in this file. The format is
 based on Keep a Changelog, and the project follows Semantic Versioning.
+
+## 0.1.1 - 2026-08-13
+
+### Added
+
+- Structured bug and feature request forms with private security reporting.
+- A pull request template covering verification, operator impact, and secrets.
 
 ## [0.1.0] - 2026-08-11
 
