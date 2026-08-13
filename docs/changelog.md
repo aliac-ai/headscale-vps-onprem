@@ -13,6 +13,7 @@ based on Keep a Changelog, and the project follows Semantic Versioning.
 
 - Structured bug and feature request forms with private security reporting.
 - A pull request template covering verification, operator impact, and secrets.
+- Release validation derives the expected tag from current project metadata.
 
 ## [0.1.0] - 2026-08-11
 
